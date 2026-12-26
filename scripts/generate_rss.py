@@ -139,7 +139,7 @@ def fetch_tiktok_items(config: dict, token: str) -> list[dict]:
 
     client = ApifyClient(token)
     run = client.actor(ACTOR_ID).call(run_input=run_input)
-    dataset_id = run["defaultDatasetId"]
+    dataset_id = run["defaultDatasetId"] if isinstance(run, dict) else run.default_dataset_id
 
     items: list[dict] = []
     for raw in client.dataset(dataset_id).iterate_items():
